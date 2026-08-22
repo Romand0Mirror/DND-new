@@ -1,3 +1,4 @@
+import { resolveNodeIcon } from "./flow-editor/nodeIcon";
 import { validateFlowWithDetails, validateForPublish } from "./flow-editor/validation";
 import { NODE_W, NODE_H, CARD_NODE_W, CARD_NODE_H, SCALE_MIN, SCALE_MAX, SCALE_STEP } from "./flow-editor/constants";
 // D&D DSL 可视化流程图编辑器 —— 在画布上拖拽节点、连线、配置属性，编排法术/机制的流程编码
@@ -59,20 +60,6 @@ interface ValidationError {
   return { valid: true };
 
 // ===== 节点图标解析 =====
-/** 从 icon name 解析为 React 元素，单一真相源 */
-function resolveNodeIcon(iconName?: string): React.ReactNode {
-  const map: Record<string, React.ReactNode> = {
-    'zap': <Zap className="w-4 h-4" />,
-    'shield': <Shield className="w-4 h-4" />,
-    'target': <Target className="w-4 h-4" />,
-    'mouse-pointer': <MousePointer className="w-4 h-4" />,
-    'git-branch': <GitBranch className="w-4 h-4" />,
-    'heart': <Heart className="w-4 h-4" />,
-    'skull': <Skull className="w-4 h-4" />,
-  };
-  return map[iconName || ''] ?? <Zap className="w-4 h-4" />;
-}
-
 // 节点卡片尺寸常量
 
 // ===== 碰撞检测工具函数 =====
